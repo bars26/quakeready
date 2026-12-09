@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f5f0;
+  --foreground: #1c2430;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: #1c2430;
+  --color-muted: #5b6573;
+  --color-line: #e3ded3;
+  --color-card: #ffffff;
+  --color-brand: #c2410c;
+  --color-brand-dark: #9a3412;
+  --color-calm: #0f766e;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-ink outline-none focus:border-calm focus:ring-2 focus:ring-calm/20;
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2 font-medium text-white transition hover:bg-brand-dark disabled:opacity-50;
+}
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-1.5 text-sm text-ink transition hover:bg-stone-50 disabled:opacity-50;
+}
+.card {
+  @apply rounded-2xl border border-line bg-card p-5 shadow-sm;
+}
+.label {
+  @apply mb-1 block text-sm font-medium text-muted;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}

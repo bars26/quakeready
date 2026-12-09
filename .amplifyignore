@@ -1,0 +1,9 @@
+.secrets/
+amplify.local.json
+.env*
+.next/
+.claude/
+reminders/
+infra/
+scripts/
+docs/

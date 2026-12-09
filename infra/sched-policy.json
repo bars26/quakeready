@@ -1,0 +1,1 @@
+{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"lambda:InvokeFunction","Resource":["arn:aws:lambda:eu-north-1:__ACCOUNT_ID__:function:quakeready-reminders","arn:aws:lambda:eu-north-1:__ACCOUNT_ID__:function:quakeready-reminders:*"]}]}

@@ -1,0 +1,19 @@
+{
+  "name": "quakeready-reminders",
+  "private": true,
+  "type": "module",
+  "description": "Daily Lambda: emails QuakeReady users 30 and 7 days before (and on the day) their supplies expire.",
+  "scripts": {
+    "build": "esbuild index.mjs --bundle --platform=node --target=node22 --format=esm --outfile=dist/index.mjs --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" && cd dist && rm -f ../function.zip && zip -q ../function.zip index.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@aws-amplifygen3/auth-js": "^1.0.0",
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@aws-sdk/client-sesv2": "^3.1187.0",
+    "@aws-sdk/credential-providers": "^3.1187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

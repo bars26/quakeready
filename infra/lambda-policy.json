@@ -1,0 +1,5 @@
+{"Version":"2012-10-17","Statement":[
+ {"Sid":"Logs","Effect":"Allow","Action":["logs:CreateLogGroup","logs:CreateLogStream","logs:PutLogEvents"],"Resource":"arn:aws:logs:eu-north-1:__ACCOUNT_ID__:log-group:/aws/lambda/quakeready-reminders:*"},
+ {"Sid":"ReadBackendAsServiceRole","Effect":"Allow","Action":"amplifygen3:Connect","Resource":"arn:aws:amplifygen3:eu-north-1:__ACCOUNT_ID__:app/quakeready/environment/*/branch/*"},
+ {"Sid":"SendReminderEmail","Effect":"Allow","Action":"ses:SendEmail","Resource":"arn:aws:ses:eu-north-1:__ACCOUNT_ID__:identity/*","Condition":{"StringEquals":{"ses:FromAddress":"__FROM_EMAIL__"}}}
+]}

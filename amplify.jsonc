@@ -1,0 +1,35 @@
+{
+  "name": "quakeready",
+  "env": {
+    "production": {},
+    // Preview also trusts the local dev server (next dev on port 3000); production does not.
+    "preview": {
+      "backend": {
+        "auth": {
+          "appName": "QuakeReady",
+          "emailAndPassword": {
+            "enabled": true,
+            "requireEmailVerification": true,
+            "minPasswordLength": 10
+          },
+          "trustedOrigins": ["http://localhost:3000"]
+        }
+      }
+    }
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      "appName": "QuakeReady",
+      "emailAndPassword": {
+        "enabled": true,
+        "requireEmailVerification": true,
+        "minPasswordLength": 10
+      }
+    }
+  }
+}
