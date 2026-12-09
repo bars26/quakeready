@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".amplify/**",
+    "reminders/dist/**",
+    "reminders/node_modules/**",
   ]),
 ]);
 

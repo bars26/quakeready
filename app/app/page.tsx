@@ -36,11 +36,18 @@ export default function AppPage() {
     }
   }, []);
 
+  // The tab lives in the URL hash so links like /app#plan (and the reminder email's /app#stock) open the right tab.
   useEffect(() => {
-    const h = location.hash.slice(1) as Tab;
-    // The tab lives in the URL hash so links like /app#plan open the right tab.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (TABS.some(([k]) => k === h)) setTab(h);
+    const fromHash = () => {
+      const h = location.hash.slice(1) as Tab;
+      if (TABS.some(([k]) => k === h)) setTab(h);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+  }, []);
+
+  useEffect(() => {
     let live = true;
     backend().auth.getSession().then(({ data: s, error }) => {
       if (!live) return;
