@@ -16,11 +16,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npx tsc --noEmit
       - run: npm run build
         env:
           AMPLIFY_BACKEND_URL: https://example.invalid
           AMPLIFY_BACKEND_PUBLISHABLE_KEY: ci-placeholder
+      - run: npx tsc --noEmit # after the build, which generates Next.js route types
   reminders:
     runs-on: ubuntu-latest
     defaults:
