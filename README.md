@@ -4,7 +4,7 @@
 
 Built for the AWS **Amplify Your Ideas** hackathon, category **#social-good**. Hosted on AWS Amplify Gen 3 (free Basic plan) in `eu-north-1`.
 
-- Live app: __PROD_URL__
+- Live app: https://quakeready.amplify.app
 - Turkish and English UI (Turkish first; switch at the top right)
 
 ![QuakeReady go-bag checklist](docs/screenshots/bag.png)
