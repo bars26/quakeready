@@ -36,6 +36,7 @@ export interface ChecklistItem {
 }
 
 export const DAYS = 3; // AFAD: the first 72 hours until help arrives
+export const WATER_L_PER_PERSON_DAY = 4; // Ready.gov: about 1 gallon per person per day
 
 const u = (tr: string, en: string) => ({ tr, en });
 const PCS = u('adet', 'pcs');
@@ -57,7 +58,7 @@ export function buildChecklist(p: Profile): ChecklistItem[] {
         `AFAD: her aile üyesi için yeterli su. Öneri (Ready.gov): kişi başı günde ~4 L × ${DAYS} gün.`,
         `AFAD: enough water for every family member. Suggested amount (Ready.gov): ~4 L per person per day × ${DAYS} days.`,
       ),
-      qty: n * 4 * DAYS, unit: u('litre', 'litres'), search: 'içme suyu 5 lt',
+      qty: n * WATER_L_PER_PERSON_DAY * DAYS, unit: u('litre', 'litres'), search: 'içme suyu 5 lt',
     },
     // Food
     {
@@ -165,4 +166,39 @@ export function statusOf(item: ChecklistItem, supplies: Supply[]): { status: Sta
 export function amazonSearchUrl(term: string) {
   // Plain search link, no affiliate or tracking parameters.
   return `https://www.amazon.com.tr/s?k=${encodeURIComponent(term)}`;
+}
+
+// How many of the first 72 hours the bag's water and food cover for this household.
+// Water: litres / (people × 4 L a day); food: person-days / people. Expired items don't count.
+export function coverage(p: Profile, supplies: Supply[]) {
+  const n = Math.max(people(p), 1);
+  const target = DAYS * 24;
+  const have = (key: string) => supplies
+    .filter((s) => s.item_key === key && (!s.expires_on || daysUntil(s.expires_on) >= 0))
+    .reduce((sum, s) => sum + Number(s.quantity), 0);
+  const hours = (amount: number, perDay: number) => Math.min(target, Math.floor((amount / perDay) * 24));
+  const water = hours(have('water'), n * WATER_L_PER_PERSON_DAY);
+  const food = hours(have('food'), n);
+  return { water, food, hours: Math.min(water, food), target };
+}
+
+export function addDays(isoDate: string, days: number): string {
+  const d = new Date(Date.UTC(+isoDate.slice(0, 4), +isoDate.slice(5, 7) - 1, +isoDate.slice(8, 10) + days));
+  return d.toISOString().slice(0, 10);
+}
+
+// The next reminder email for one dated item, following the daily job's rules
+// (reminders/logic.mjs): at 30 days or less it sends the 30-day email, at 7 or less the 7-day one,
+// on the day the last one; each once per expiry date. `sent` holds the thresholds already emailed.
+// `atNextCheck` means it is due now and goes out at the next 09:00 run.
+export function nextReminder(expiresOn: string, sent: number[], today = todayIstanbul()):
+  { date: string; threshold: 30 | 7 | 0; atNextCheck: boolean } | null {
+  const left = daysUntil(expiresOn, today);
+  if (left < 0) return null;
+  if (left > 30) return { date: addDays(expiresOn, -30), threshold: 30, atNextCheck: false };
+  const due: 30 | 7 | 0 = left === 0 ? 0 : left <= 7 ? 7 : 30;
+  if (!sent.includes(due)) return { date: today, threshold: due, atNextCheck: true };
+  if (due === 30) return { date: addDays(expiresOn, -7), threshold: 7, atNextCheck: false };
+  if (due === 7) return { date: expiresOn, threshold: 0, atNextCheck: false };
+  return null;
 }

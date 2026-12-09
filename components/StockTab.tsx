@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { backend } from '@/lib/backend';
 import { useI18n, type Key } from '@/lib/i18n';
 import { DEFAULT_PROFILE, type AppData } from '@/lib/data';
-import { buildChecklist, daysUntil, type Category, type Supply } from '@/lib/checklist';
+import { buildChecklist, daysUntil, nextReminder, todayIstanbul, type Category, type Supply } from '@/lib/checklist';
 
 const CATS: Category[] = ['water', 'food', 'medicine', 'battery', 'hygiene', 'document', 'tool', 'other'];
 
@@ -87,6 +87,8 @@ export function StockTab({ data, offline, onChange }: { data: AppData; offline: 
         </form>
       </section>
 
+      <UpcomingCard data={data} />
+
       {data.supplies.length === 0 ? (
         <p className="text-muted">{t('emptyStock')}</p>
       ) : (
@@ -130,5 +132,40 @@ function EditRow({ s, onDone }: { s: Supply; onDone: () => void }) {
         <button type="button" className="btn-ghost" onClick={onDone}>{t('cancel')}</button>
       </form>
     </li>
+  );
+}
+
+// What the daily reminder job will email next, so the feature is visible before any email arrives.
+function UpcomingCard({ data }: { data: AppData }) {
+  const { t, locale } = useI18n();
+  const on = data.profile?.notify_enabled ?? true;
+  const rows = data.supplies
+    .filter((s) => s.expires_on)
+    .map((s) => {
+      const sent = data.reminders.filter((r) => r.supply_id === s.id && r.expires_on === s.expires_on).map((r) => r.threshold);
+      return { s, next: nextReminder(s.expires_on!, sent) };
+    })
+    .filter((r): r is { s: Supply; next: NonNullable<ReturnType<typeof nextReminder>> } => r.next !== null)
+    .sort((a, b) => a.next.date.localeCompare(b.next.date))
+    .slice(0, 6);
+  const thr = { 30: t('thr30'), 7: t('thr7'), 0: t('thr0') } as const;
+  return (
+    <section className="card">
+      <h2 className="text-lg font-semibold">✉️ {t('upcomingTitle')}</h2>
+      {!on ? <p className="mt-1 text-sm text-amber-800">{t('upcomingOff')}</p> : rows.length === 0 ? (
+        <p className="mt-1 text-sm text-muted">{t('upcomingNone')}</p>
+      ) : (
+        <ul className="mt-2 divide-y divide-line text-sm">
+          {rows.map(({ s, next }) => (
+            <li key={s.id} className="flex flex-wrap justify-between gap-2 py-2">
+              <span className="font-medium text-ink">{s.name}</span>
+              <span className="tabular-nums text-muted">
+                {next.atNextCheck ? t('nextCheck') : new Date(next.date + 'T00:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', ...(next.date.slice(0, 4) !== todayIstanbul().slice(0, 4) && { year: 'numeric' }) })} · {thr[next.threshold]}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

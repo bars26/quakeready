@@ -28,11 +28,13 @@ export function HouseholdTab({ uid, email, data, offline, onChange, onGoBag }: {
   async function deleteAll() {
     if (!confirm(t('deleteConfirm'))) return;
     const b = backend();
-    await b.from('supplies').delete().eq('owner_id', uid);
-    await b.from('family_plans').delete().eq('owner_id', uid);
-    await b.from('profiles').delete().eq('owner_id', uid);
+    const results = [
+      await b.from('supplies').delete().eq('owner_id', uid),
+      await b.from('family_plans').delete().eq('owner_id', uid),
+      await b.from('profiles').delete().eq('owner_id', uid),
+    ];
     clearCache(uid);
-    alert(t('deleted'));
+    alert(results.some((r) => r.error) ? t('deleteFailed') : t('deleted'));
     onChange();
   }
 
@@ -93,6 +95,7 @@ export function HouseholdTab({ uid, email, data, offline, onChange, onGoBag }: {
         <section className="card text-sm text-muted">
           <p>{t('privacy')}</p>
           <button className="mt-3 text-red-700 underline" onClick={deleteAll} disabled={offline}>{t('deleteData')}</button>
+          <p className="mt-1 text-xs text-muted">{t('deleteNote')}</p>
         </section>
       </div>
     </div>

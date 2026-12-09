@@ -6,6 +6,7 @@ import { backend } from '@/lib/backend';
 import { authErrorKey } from '@/lib/authErrors';
 import { useI18n, type Key } from '@/lib/i18n';
 import { Footer, Header } from '@/components/Shell';
+import { GuestPreview } from '@/components/GuestPreview';
 
 type Mode = 'signIn' | 'signUp' | 'forgot';
 
@@ -82,9 +83,10 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <a href="#try" className="mt-8 inline-block font-medium text-calm underline">{t('tryNow')}</a>
         </section>
 
-        <section className="card h-fit">
+        <section id="auth" className="card h-fit scroll-mt-6">
           {checking ? (
             <p className="text-muted">{t('checking')}</p>
           ) : (
@@ -128,6 +130,9 @@ export default function Home() {
           )}
         </section>
       </main>
+      <div className="mx-auto w-full max-w-5xl px-4 pb-12">
+        <GuestPreview onSignUp={() => { switchTo('signUp'); document.getElementById('auth')?.scrollIntoView({ behavior: 'smooth' }); }} />
+      </div>
       <Footer />
     </div>
   );

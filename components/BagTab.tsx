@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { backend } from '@/lib/backend';
 import { useI18n, type Key } from '@/lib/i18n';
 import { DEFAULT_PROFILE, type AppData } from '@/lib/data';
-import { amazonSearchUrl, buildChecklist, daysUntil, statusOf, type Category, type ChecklistItem, type Status } from '@/lib/checklist';
+import { amazonSearchUrl, buildChecklist, coverage, daysUntil, statusOf, type Category, type ChecklistItem, type Status } from '@/lib/checklist';
 
 const ORDER: Category[] = ['water', 'food', 'medicine', 'battery', 'document', 'hygiene', 'tool', 'other'];
 const PILL: Record<Status, string> = {
@@ -42,6 +42,8 @@ export function BagTab({ data, offline, onChange }: { data: AppData; offline: bo
           <span className="mx-1 inline-block rounded bg-stone-200 px-1.5">+</span>{t('sourceNeeds')} · 🛒 {t('amazonNote')}
         </p>
       </section>
+
+      <CoverageCard data={data} />
 
       {ORDER.map((cat) => {
         const group = rows.filter((r) => r.item.category === cat);
@@ -124,5 +126,34 @@ function BagRow({ item, status, have, soonest, locale, offline, onChange }: {
         </form>
       )}
     </li>
+  );
+}
+
+function CoverageCard({ data }: { data: AppData }) {
+  const { t } = useI18n();
+  const c = coverage(data.profile ?? { ...DEFAULT_PROFILE, owner_id: '' }, data.supplies);
+  const bar = (label: string, hours: number) => (
+    <div>
+      <div className="flex justify-between text-sm">
+        <span className="font-medium text-ink">{label}</span>
+        <span className="tabular-nums text-muted"><b className="text-ink">{hours}</b> / {c.target} {t('hoursShort')}</span>
+      </div>
+      <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-stone-200" role="progressbar" aria-label={label} aria-valuenow={hours} aria-valuemin={0} aria-valuemax={c.target}>
+        <div className={`h-full rounded-full ${hours >= c.target ? 'bg-calm' : 'bg-amber-500'}`} style={{ width: `${(hours / c.target) * 100}%` }} />
+      </div>
+    </div>
+  );
+  return (
+    <section className="card">
+      <h2 className="text-lg font-semibold">{t('coverageTitle')}</h2>
+      <p className={`mt-1 text-2xl font-bold ${c.hours >= c.target ? 'text-calm' : 'text-brand'}`}>
+        {c.hours >= c.target ? t('coverageDone') : t('coverageSummary').replace('{h}', String(c.hours))}
+      </p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {bar(t('coverageWater'), c.water)}
+        {bar(t('coverageFood'), c.food)}
+      </div>
+      <p className="mt-3 text-xs text-muted">{t('coverageHelp')}</p>
+    </section>
   );
 }

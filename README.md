@@ -17,10 +17,12 @@ Istanbul sits next to the North Anatolian Fault. AFAD (Türkiye's Disaster and E
 
 | | |
 |---|---|
+| **Try without an account** | The home page builds the checklist for any household on the spot (it is a pure function, no backend), and links to a sample family plan with made-up data. |
 | **Household profile** | Adults, children, babies, older people, people on regular medication, disabled members and pets. |
 | **Go-bag checklist** | Generated from the profile. Every item says whether it is on AFAD's list or is our concrete suggestion for a group AFAD says the bag must cover (babies, elderly, disabled people, pets). Where AFAD gives no amount, the amount names its basis (water: Ready.gov, ~4 L per person per day). |
+| **How many hours it lasts** | The bag tab turns the water and food you have into hours of the first 72 that they cover, for your household size. |
 | **Supplies with expiry dates** | "I have this" from the checklist, or add anything. Status per item: done, short, missing, expiring soon, expired. |
-| **Email reminders** | A daily job emails each user one digest **30 days** and **7 days** before an item expires, and on the day. Each threshold is sent once per expiry date; replacing an item (new date) starts over. |
+| **Email reminders** | A daily job emails each user one digest **30 days** and **7 days** before an item expires, and on the day. Each threshold is sent once per expiry date; replacing an item (new date) starts over. The supplies tab lists the next emails the job will send. |
 | **Family plan** | Three meeting points (right outside home, the official AFAD assembly area with a link to the e-Devlet lookup, a place outside the neighbourhood), emergency contacts with an out-of-town contact, and per-person medication, allergy and blood-type notes. |
 | **Read-only share link** | Turn sharing on and send the link (copy or WhatsApp). The link uses an unguessable token, can be rotated, and stops working when sharing is turned off. |
 | **Offline** | A service worker caches the app shell and every shared plan you have opened, and the app keeps your last data on the device, so the plan opens when the network is down. Printable. |
