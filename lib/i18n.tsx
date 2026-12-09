@@ -80,7 +80,7 @@ const dict = {
     bagTitle: 'Go-bag checklist', bagHelp: 'AFAD’s recommended contents, sized to your household. For the first 72 hours.',
     sourceAfad: 'On AFAD’s list', sourceNeeds: 'Suggestion for a group AFAD names',
     need: 'Need', have: 'Have', ok: 'Done', partial: 'Short', missing: 'Missing', expired: 'Expired', expiring: 'Expiring soon',
-    markHave: 'I have this', amazon: 'Search Amazon.com.tr', amazonNote: 'A plain search link for convenience: not an ad, no affiliate tag.',
+    markHave: 'I have this', amazon: 'Search Amazon.com.tr', amazonNote: 'A plain search link for convenience: not an ad, no affiliate tag. Amazon.com.tr ships within Türkiye.',
     progress: 'ready', of: '/',
     stockTitle: 'What you have', stockHelp: 'Enter amounts and expiry dates. We send reminders for water, food, medicine and batteries.',
     itemName: 'Item', category: 'Category', quantity: 'Amount', unit: 'Unit', expires: 'Expires', noExpiry: 'None', linkedTo: 'Checklist item', none: '— None —',
