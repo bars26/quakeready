@@ -31,8 +31,8 @@ check(await b.from('family_plans').upsert({
   meeting_area: 'Mahalle acil toplanma alanı: okul bahçesi (e-Devlet’ten sorgulandı)',
   meeting_far: 'Teyzemin evi, Kadıköy',
   contacts: [
-    { name: 'Ayşe Teyze', phone: '+90 500 000 00 01', relation: 'Teyze', outOfTown: false },
-    { name: 'Mehmet (Ankara)', phone: '+90 500 000 00 02', relation: 'Kuzen', outOfTown: true },
+    { name: 'Ayşe Teyze', phone: '+90 5XX XXX XX 01', relation: 'Teyze', outOfTown: false },
+    { name: 'Mehmet (Ankara)', phone: '+90 5XX XXX XX 02', relation: 'Kuzen', outOfTown: true },
   ],
   members: [
     { name: 'Deniz', meds: '', allergies: 'Penisilin', blood: 'A Rh+', notes: '' },
